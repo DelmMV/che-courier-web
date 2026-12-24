@@ -1,4 +1,4 @@
-const files=["./assets/index-BGtDUme6.js","./assets/index-juHWEaTn.css","./che.png","./courier.svg","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./vendor/leaflet-license.txt","./vendor/leaflet.css","./vendor/leaflet.js"], release="07b981329d607058";
+const files=["./assets/index-Ed-DaxDx.css","./assets/index-cQPyDWLm.js","./che.png","./courier.svg","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./vendor/leaflet-license.txt","./vendor/leaflet.css","./vendor/leaflet.js"], release="01acc1212ddfbd82";
 const prefix = "che-courier:" + self.registration.scope + ":";
 const key = prefix + release;
 self.addEventListener("install", (e) =>
@@ -30,4 +30,17 @@ self.addEventListener("fetch", (event) => {
         .open(key)
         .then(async (c) => (await c.match(file)) || fetch(event.request)),
     );
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window" });
+      const app = windows.find((c) =>
+        c.url.startsWith(self.registration.scope),
+      );
+      if (app) return app.focus();
+      return self.clients.openWindow(self.registration.scope);
+    })(),
+  );
 });
