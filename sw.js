@@ -1,4 +1,4 @@
-const files=["./assets/index-BbWxLadv.css","./assets/index-D20DlSm1.js","./che.png","./courier.svg","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./vendor/leaflet-license.txt","./vendor/leaflet.css","./vendor/leaflet.js"], release="88cb820f3c7f2c59";
+const files=["./assets/index-BbWxLadv.css","./assets/index-DY-5V1Uc.js","./che.png","./courier.svg","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest","./vendor/leaflet-license.txt","./vendor/leaflet.css","./vendor/leaflet.js"], release="6c1aec16034e5951";
 const prefix = "che-courier:" + self.registration.scope + ":";
 const key = prefix + release;
 self.addEventListener("install", (e) =>
